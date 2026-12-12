@@ -21,7 +21,8 @@ class Item(ABC):
     @abstractmethod
     def usar(self, alvo: Pokemon, habilidade: Habilidade = None):
         pass
-    
+
+
 class PocaoDeCura(Item):
     def __init__(self, quantidade: int = 1, cura: int = 20):
         super().__init__("Poção de Cura", quantidade)
@@ -43,7 +44,9 @@ class PocaoDeCura(Item):
         if alvo.hp < alvo.hp_maximo and alvo.nocauteado == False:
             alvo.hp = alvo.hp + self.__cura  # Usa o setter do hp para curar o pokémon.
             self.quantidade -= 1  # Diminui a quantidade desse item do inventario.
-            print(f"{alvo.nome} recuperou {alvo.hp - hp_antes} de HP! ({alvo.hp}/{alvo.hp_maximo})")
+            print(
+                f"{alvo.nome} recuperou {alvo.hp - hp_antes} de HP! ({alvo.hp}/{alvo.hp_maximo})"
+            )
             # Informa ao treinador que o item foi aplicado, para confirmar o uso e remover a unidade se acabou.
             return True
 
@@ -87,11 +90,17 @@ class Elixir(Item):
         # Se a habilidade estiver com o PP cheio, o elixir é gasto mesmo assim.
         if habilidade.pp_atual >= habilidade.pp_maximo:
             self.quantidade -= 1
-            print(f"{habilidade.nome} já estava com o PP cheio. O elixir foi desperdiçado!")
+            print(
+                f"{habilidade.nome} já estava com o PP cheio. O elixir foi desperdiçado!"
+            )
             return True
         # Se o pp da habilidade for menor que o máximo, o elixir restaura os PP (sem passar do máximo) e diminui o item do inventario.
         elif habilidade.pp_atual < habilidade.pp_maximo:
-            habilidade.pp_atual = min(habilidade.pp_maximo, habilidade.pp_atual + self.__pp_restaurado)
+            habilidade.pp_atual = min(
+                habilidade.pp_maximo, habilidade.pp_atual + self.__pp_restaurado
+            )
             self.quantidade -= 1
-            print(f"{habilidade.nome} teve {self.__pp_restaurado} pontos de PP restaurados.")
+            print(
+                f"{habilidade.nome} teve {self.__pp_restaurado} pontos de PP restaurados."
+            )
             return True  # Avisa o usar_item que o item foi usado de fato.

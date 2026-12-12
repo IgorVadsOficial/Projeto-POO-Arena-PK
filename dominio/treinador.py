@@ -1,8 +1,15 @@
 from pokemon import *
 from itens import *
 
+
 class Treinador:
-    def __init__(self,nome: str, inventario: list[Item], pokemons: list[Pokemon],pokemon_atual: Pokemon,):
+    def __init__(
+        self,
+        nome: str,
+        inventario: list[Item],
+        pokemons: list[Pokemon],
+        pokemon_atual: Pokemon,
+    ):
         # Verifica e avisa se o nome está vazio.
         if nome is None or nome.strip() == "":
             raise ValueError("O nome do treinador não pode ficar vazio.")
@@ -21,9 +28,9 @@ class Treinador:
     @property
     def nome(self):
         return self.__nome
-    
+
     @nome.setter
-    def nome(self,nome):
+    def nome(self, nome):
         self.__nome = nome
 
     @property
@@ -105,7 +112,9 @@ class Treinador:
             self.pokemon_atual = p
             return True
 
-    def usar_item(self, item: Item, habilidade: Habilidade = None, alvo: Pokemon = None):
+    def usar_item(
+        self, item: Item, habilidade: Habilidade = None, alvo: Pokemon = None
+    ):
         # Se o item não tiver no inventario é avisado.
         if item not in self.inventario:
             print("Este item não está no inventário.")
