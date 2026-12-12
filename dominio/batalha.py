@@ -13,6 +13,7 @@ from rich.panel import Panel
 from rich.align import Align
 from rich.prompt import Prompt
 
+console = Console()
 
 class Batalha:
     def __init__(
@@ -153,6 +154,11 @@ class Batalha:
     # Mostra na tela o estado dos treinadores, dos Pokémon ativos e das equipes.
     def mostrar_status(self):
 
+        with console.status(
+            "[cyan]Atualizando status dos participantes...[/cyan]", spinner="dots"
+        ):
+            sleep(1)
+
         print("\n")
         console.print(
             Rule("[bold green]STATUS[/bold green]", align="center", style="bold"),
@@ -199,6 +205,11 @@ class Batalha:
         console.print(
             Rule("[bold green]X[/bold green]", align="center", style="bold"), width=55
         )
+
+        with console.status(
+            "[cyan]Status atualizados![/cyan]", spinner="dots"
+        ):
+            sleep(2)
 
     # Verifica se um treinador ainda possui algum Pokémon vivo e não nocauteado.
     def treinador_tem_pokemons(self, treinador):
@@ -915,4 +926,3 @@ class Batalha:
         )
 
 
-console = Console()
