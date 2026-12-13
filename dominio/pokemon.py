@@ -12,7 +12,7 @@ class Atacavel(ABC):
         pass
 
 class Pokemon(Atacavel):
-    def __init__(self, nome:str, tipos:list, hp_maximo:int, ataque:int, defesa:int, ataque_especial:int, defesa_especial:int, velocidade:int, habilidades:list[Habilidade]):
+    def __init__(self, nome:str, tipos:list, hp_maximo:int, ataque:int, defesa:int, ataque_especial:int, defesa_especial:int, habilidades:list[Habilidade]):
         self.__nome = nome
         self.__tipos = tipos
         self.__hp_maximo = hp_maximo
@@ -22,10 +22,9 @@ class Pokemon(Atacavel):
         self.__defesa = defesa
         self.__ataque_especial = ataque_especial
         self.__defesa_especial = defesa_especial
-        self.__velocidade = velocidade
         self.__habilidades = []
 
-        if habilidades: # <--- Verifica se tem algo
+        if habilidades: # <--- Verifica se tem algo em habilidades
             self.__habilidades = habilidades[:4]    # <--- Se tiver, adiciona as 4 primeiras habilidades ao pokemon
         else:
             self.__habilidades.append( 

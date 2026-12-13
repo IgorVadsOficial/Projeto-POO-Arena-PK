@@ -1,31 +1,36 @@
 
+import random
+
+
 class Habilidade():
     def __init__(self, nome:str, tipo:str, categoria:str, poder:float, precisao:float, usos_maximos:int):
         self.__nome = nome
         self.__tipo = tipo              # normal, planta, eletrico, fogo, terra etc
-
-        # ATENÇÃO: A categoria abaixo não estava no UML, mas é necessária para o código
         self.__categoria = categoria    # dano, cura, buff, debuff
-
         self.__poder = poder
-        self.__precisao = precisao          # ATENÇÃO, LEMBRAR DE LEVAR ISSO EM CONSIDERAÇÃO NO CALCULO DE ACERTO
+        self.precisao = precisao
         self.__pp_maximo = usos_maximos
         self.__pp_atual = usos_maximos
         self.__pp_custo = 1
 
     def executar(self, quem_executou, alvo):
-        # Logica para executar uma habilidade
-        if self.pp_atual >= self.pp_custo:      # <--------- Checagem se o pokemon tem PP para executar o movimento
-            self.pp_atual = self.pp_atual - self.pp_custo   # Gastando o PP
+        if self.pp_atual < self.pp_custo:
+            print("PP insuficiente")
+            return False
 
-            if self.categoria == "ataque" or self.categoria == "ataque especial":
-                self.calcular_dano(quem_executou, alvo)
+        self.pp_atual = self.pp_atual - self.pp_custo
 
-            elif self.categoria == "cura":
-                self.calcular_cura(alvo)
+        if self.categoria in ("ataque", "ataque especial"):
+            if random.random() >= self.precisao / 100:
+                print(f"{self.nome} errou!")
+                return False
 
-        else:
-            print("PP insuficiente")    # PLACEHOLDER, MUDAR ASSIM QUE POSSÍVEL
+            self.calcular_dano(quem_executou, alvo)
+            return True
+
+        if self.categoria == "cura":
+            self.calcular_cura(alvo)
+            return True
 
     def calcular_dano(self, quem_atacou, alvo):
         dano_fase_01 = ((2 * 10)/5) + 2
@@ -80,6 +85,16 @@ class Habilidade():
     @poder.setter
     def poder(self, valor_poder):
         self.__poder = valor_poder
+
+    @property
+    def precisao(self):
+        return self.__precisao
+
+    @precisao.setter
+    def precisao(self, valor_precisao):
+        if not 0 <= valor_precisao <= 100:
+            raise ValueError("A precisão deve estar entre 0 e 100.")
+        self.__precisao = valor_precisao
 
     @property
     def pp_maximo(self):
