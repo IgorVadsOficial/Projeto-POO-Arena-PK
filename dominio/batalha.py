@@ -108,7 +108,6 @@ class Batalha:
 
             # Informa turno atual da partida.
 
-            console.print()
             console.print(
                 Rule(f"[bold cyan]TURNO {self.__turnos}[/bold cyan]", style="cyan"),
                 width=55,
@@ -254,7 +253,6 @@ class Batalha:
             menu.add_row("3", "Usar item")
             menu.add_row("4", "Desistir")
 
-            console.print()
             console.print(
                 Panel(
                     menu,
@@ -330,7 +328,6 @@ class Batalha:
 
         pokemon = treinador.pokemon_atual
 
-        console.print()
         console.print(
             Rule(
                 "[bold violet]HABILIDADES[/bold violet]", align="center", style="bold"
@@ -490,7 +487,6 @@ class Batalha:
     # Lista todos os Pokémon da equipe e permite ao treinador escolher um substituto.
     def selecionar_troca(self, treinador):
 
-        console.print()
         console.print(
             Rule("[bold blue]EQUIPE[/bold blue]", align="center", style="bold"),
             width=55,
