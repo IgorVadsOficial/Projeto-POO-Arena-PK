@@ -1,7 +1,7 @@
-
 import random
 from rich import print
 from rich.panel import Panel
+from treinador import Treinador
 
 
 class Habilidade():
@@ -26,8 +26,8 @@ class Habilidade():
             if random.random() >= self.precisao / 100:
                 print(
                     Panel(
-                        f"[bold white]{self.nome} errou o golpe![/bold white]",
-                        title="[bold red]GOLPE FALHOU[/bold red]",
+                        f"[bold white]Errou o[/bold white] [bold yellow]{self.nome}![/bold yellow]",
+                        title="[bold red]GOLPE FALHOU![/bold red]",
                         border_style="red",
                         expand=False,
                     )
