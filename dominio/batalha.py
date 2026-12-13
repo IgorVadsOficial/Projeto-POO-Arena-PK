@@ -6,13 +6,13 @@ import random
 from time import sleep
 from rich import print
 from rich.table import Table
-from rich.progress import Progress
 from rich.console import Console
 from rich.rule import Rule
 from rich.panel import Panel
 from rich.align import Align
 from rich.prompt import Prompt
 
+# Cria uma instância do Rich Console, usada para exibir conteúdo formatado no terminal.
 console = Console()
 
 class Batalha:
@@ -93,6 +93,7 @@ class Batalha:
         self.__turnos = 1
         self.__finalizada = False
 
+        # Painel com mensagem que dá inicio a batalha.
         console.print(
             Align.center(
                 Panel(
@@ -106,18 +107,12 @@ class Batalha:
         # No inicio do loop verifica se a partida foi finalizada.
         while not self.__finalizada:
 
-            # Informa turno atual da partida.
-
+            # Linha que informa turno atual da partida.
+            print()
             console.print(
                 Rule(f"[bold cyan]TURNO {self.__turnos}[/bold cyan]", style="cyan"),
                 width=55,
             )
-            passos = 20
-            with Progress(console=console, transient=True) as progresso:
-                tarefa = progresso.add_task("[cyan]Preparando turno...", total=passos)
-                for _ in range(passos):
-                    sleep(0.1)
-                    progresso.advance(tarefa)
 
             # Mostra os dados dos dois participantes.
             self.mostrar_status()
@@ -153,17 +148,20 @@ class Batalha:
     # Mostra na tela o estado dos treinadores, dos Pokémon ativos e das equipes.
     def mostrar_status(self):
 
+        # Adição de console status para adição de um sleep para melhor fluxo do jogo.
         with console.status(
             "[cyan]Atualizando status dos participantes...[/cyan]", spinner="dots"
         ):
-            sleep(1)
+            sleep(2)
 
+        # Linha que demonstra o inicio dos status
         print("\n")
         console.print(
             Rule("[bold green]STATUS[/bold green]", align="center", style="bold"),
             width=55,
         )
 
+        # Tabela que mostra os atributos da partida.
         tabela = Table(show_lines=True)
         tabela.add_column("Treinador", style="bold")
         tabela.add_column("Pokémon", justify="center")
@@ -176,6 +174,7 @@ class Batalha:
 
             equipe = []
 
+            # For para pegar o status atual do pokémon e demonstrar através de cor ou mensagem de nocauteado.
             for p in treinador.pokemons:
                 if p.nocauteado or p.hp <= 0:
                     estado = "[red]Nocauteado[/red]"
@@ -190,17 +189,20 @@ class Batalha:
                         f"[bold {cor}]{p.hp}[/bold {cor}]/{p.hp_maximo} [red]HP[/red]"
                     )
 
+            # No fim do for vai adicionar o status de todos os pokémons ativos e vai adicionar na lista equipe.
                 equipe.append(f"{p.nome}: {estado}")
 
             tabela.add_row(
                 f"[bold green]{treinador.nome}[/bold green]",
                 f"[bold yellow]{pokemon.nome}[/bold yellow]",
                 f"[bold {cor}]{pokemon.hp}[/bold {cor}]/{pokemon.hp_maximo}",
-                "\n".join(equipe),
+                "\n".join(equipe), # Adiciona no final da linha, o status atual de todos os pokémons das equipes.
             )
 
+        # Vai mostrar na tela a tabela de status.
         console.print(tabela)
-
+        
+        print()
         console.print(
             Rule("[bold green]X[/bold green]", align="center", style="bold"), width=55
         )
@@ -253,6 +255,7 @@ class Batalha:
             menu.add_row("3", "Usar item")
             menu.add_row("4", "Desistir")
 
+            print()
             console.print(
                 Panel(
                     menu,
@@ -299,7 +302,8 @@ class Batalha:
                     return
 
             elif escolha == "4":
-
+                
+                print()
                 console.print(
                     Panel(
                         f"[bold red]{treinador.nome} desistiu da batalha![/bold red]",
@@ -328,6 +332,7 @@ class Batalha:
 
         pokemon = treinador.pokemon_atual
 
+        print()
         console.print(
             Rule(
                 "[bold violet]HABILIDADES[/bold violet]", align="center", style="bold"
@@ -487,6 +492,7 @@ class Batalha:
     # Lista todos os Pokémon da equipe e permite ao treinador escolher um substituto.
     def selecionar_troca(self, treinador):
 
+        print()
         console.print(
             Rule("[bold blue]EQUIPE[/bold blue]", align="center", style="bold"),
             width=55,
