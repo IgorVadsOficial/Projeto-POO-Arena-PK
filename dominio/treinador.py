@@ -133,12 +133,13 @@ class Treinador:
         if alvo is None:
             print("Nenhum Pokémon está selecionado.")
             return False
-
+        
+        # Se o treinador não tiver com o pokémon na sua equipe, impede o uso do item.
         if alvo not in self.pokemons:
             print("Este Pokémon não pertence à sua equipe.")
             return False
 
-        # Tenta aplicar o item ao alvo; se o item retornar False, o uso falhou e ele não será removido do inventário.
+        # Tenta usar o item no alvo, se o item retornar False, o uso falhou e ele não será removido do inventário.
         usado = item.usar(alvo, habilidade)
         if usado is False:
             return False
