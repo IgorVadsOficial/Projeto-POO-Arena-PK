@@ -83,7 +83,6 @@ pikachu = Pokemon(
     defesa=30,
     ataque_especial=50,
     defesa_especial=40,
-    velocidade=90,
     habilidades=[
         arranhao_pikachu,
         choque_do_trovao_pikachu,
@@ -100,7 +99,6 @@ bulbassauro = Pokemon(
     defesa=49,
     ataque_especial=65,
     defesa_especial=65,
-    velocidade=45,
     habilidades=[
         investida_bulbassauro,
         chicote_de_vinha_bulbassauro,
@@ -117,7 +115,6 @@ squirtle = Pokemon(
     defesa=65,
     ataque_especial=50,
     defesa_especial=64,
-    velocidade=43,
     habilidades=[
         investida_squirtle,
         jato_de_agua_squirtle,
@@ -134,7 +131,6 @@ geodude = Pokemon(
     defesa=100,
     ataque_especial=30,
     defesa_especial=30,
-    velocidade=20,
     habilidades=[
         lancamento_de_pedras_geodude,
         deslizamento_de_pedras_geodude,
@@ -151,7 +147,6 @@ pidgey = Pokemon(
     defesa=40,
     ataque_especial=35,
     defesa_especial=35,
-    velocidade=56,
     habilidades=[ataque_rapido_pidgey, pancada_pidgey, investida_pidgey, corte_pidgey],
 )
 
@@ -163,7 +158,6 @@ charmander = Pokemon(
     defesa=43,
     ataque_especial=60,
     defesa_especial=50,
-    velocidade=65,
     habilidades=[
         brasa_charmander,
         presa_de_fogo_charmander,
@@ -180,7 +174,6 @@ psyduck = Pokemon(
     defesa=48,
     ataque_especial=65,
     defesa_especial=50,
-    velocidade=55,
     habilidades=[
         jato_de_agua_psyduck,
         pistola_de_agua_psyduck,
@@ -197,7 +190,6 @@ staryu = Pokemon(
     defesa=55,
     ataque_especial=70,
     defesa_especial=55,
-    velocidade=85,
     habilidades=[
         pistola_de_agua_staryu,
         cauda_dagua_staryu,
@@ -214,7 +206,6 @@ starmie = Pokemon(
     defesa=85,
     ataque_especial=100,
     defesa_especial=85,
-    velocidade=115,
     habilidades=[
         jato_de_agua_starmie,
         hidro_bomba_starmie,
