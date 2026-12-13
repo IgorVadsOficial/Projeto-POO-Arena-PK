@@ -924,5 +924,3 @@ class Batalha:
                 padding=(1, 3),
             )
         )
-
-
