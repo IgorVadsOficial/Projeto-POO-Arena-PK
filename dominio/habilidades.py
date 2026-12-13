@@ -1,5 +1,7 @@
 
 import random
+from rich import print
+from rich.panel import Panel
 
 
 class Habilidade():
@@ -22,7 +24,14 @@ class Habilidade():
 
         if self.categoria in ("ataque", "ataque especial"):
             if random.random() >= self.precisao / 100:
-                print(f"{self.nome} errou!")
+                print(
+                    Panel(
+                        f"[bold white]{self.nome} errou o golpe![/bold white]",
+                        title="[bold red]GOLPE FALHOU[/bold red]",
+                        border_style="red",
+                        expand=False,
+                    )
+                )
                 return False
 
             self.calcular_dano(quem_executou, alvo)
