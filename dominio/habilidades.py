@@ -49,10 +49,6 @@ class Habilidade():
     def calcular_cura(self, alvo):
         alvo.hp = int(min(alvo.hp + (alvo.hp_maximo * self.poder), alvo.hp_maximo))
 
-    def restaurar_usos(item):
-        # Logica para restaurar uso de habilidade com item
-        pass
-
     @property
     def nome(self):
         return self.__nome

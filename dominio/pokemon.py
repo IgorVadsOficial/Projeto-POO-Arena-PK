@@ -20,18 +20,17 @@ class Pokemon(Atacavel):
         self.__nocauteado = False
         self.__ataque = ataque
         self.__defesa = defesa
-        self.__ataque_especial = ataque_especial    # ATENÇÃO: Não estava na UML
-        self.__defesa_especial = defesa_especial    # ATENÇÃO: Não estava na UML
+        self.__ataque_especial = ataque_especial
+        self.__defesa_especial = defesa_especial
         self.__velocidade = velocidade
         self.__habilidades = []
 
-        # ATENÇÃO: ESSA VERIFICAÇÃO TEM QUE MUDAR DEPOIS
-        # SUGESTÃO: Se o for declaro mais que 4 habilidades
-        # deve-se considerar apenas as 4 primeiras e ignorar o resto;
-        if len(habilidades) > 4:
-            print("Um Pokémon pode ter no máximo 4 habilidades.")
+        if habilidades: # <--- Verifica se tem algo
+            self.__habilidades = habilidades[:4]    # <--- Se tiver, adiciona as 4 primeiras habilidades ao pokemon
         else:
-            self.__habilidades = habilidades
+            self.__habilidades.append( 
+                Habilidade("Cabeçada", "normal", "ataque", 70, 100, 15) # <--- Caso não tenha nada, adiciona cabeçada como habilidade base
+            )
 
     def atacar(self, habilidade, alvo):
         habilidade.executar(self, alvo)
