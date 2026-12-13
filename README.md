@@ -1,8 +1,10 @@
 # ⚔️ Arena PK
 
 Arena PK é um projeto em Python baseado em batalhas Pokémon por turnos,
-desenvolvido como trabalho final da disciplina de Programação Orientada a
-Objetos (POO).
+o projeto foi desenvolvido por **Igor Vinicius**, **Guilherme Bernardo** e
+**Maria Eduarda** no **Instituto Federal de Educação, Ciência e Tecnologia do
+Rio Grande do Norte (IFRN) – Campus Pau dos Ferros**, no curso de **Análise e
+Desenvolvimento de Sistemas (ADS)** como trabalho final da disciplina de Programação Orientada a Objetos (POO).
 
 O projeto separa as regras do domínio da interface: os módulos em `dominio/`
 implementam Pokémon, treinadores, habilidades, itens e o fluxo de batalha,
