@@ -63,7 +63,7 @@ class Reviver(Item):
             return False
         else:
             alvo.nocauteado = False  # Altera a condição de nocauteado do pokémon.
-            # Usa o setter do hp para devolver 50% do hp do pokémon em um número inteiro.
+            # Usa o setter do hp para devolver 50% do hp do pokémon ao reviver.
             alvo.hp = int(alvo.hp_maximo * self.__porcentagem)
             self.quantidade -= 1  # Diminui a quantidade desse item do inventario.
             print(f"{alvo.nome} foi revivido com {alvo.hp}/{alvo.hp_maximo} de HP!")
