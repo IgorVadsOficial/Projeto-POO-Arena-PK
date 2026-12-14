@@ -1,13 +1,11 @@
 import random
 from rich import print
 from rich.panel import Panel
-from treinador import Treinador
-
 
 class Habilidade():
     def __init__(self, nome:str, tipo:str, categoria:str, poder:float, precisao:float, usos_maximos:int):
         self.__nome = nome
-        self.__tipo = tipo              # normal, planta, eletrico, fogo, terra etc
+        self.__tipo = tipo              # normal, planta, eletrico, fogo, terra e etc
         self.__categoria = categoria    # dano, cura, buff, debuff
         self.__poder = poder
         self.precisao = precisao

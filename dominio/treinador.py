@@ -1,7 +1,6 @@
 from pokemon import *
 from itens import *
 
-
 class Treinador:
     def __init__(
         self,

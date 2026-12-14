@@ -1,7 +1,6 @@
 from abc import ABC, abstractmethod
 from pokemon import *
 
-
 # Classe Abstrata.
 class Item(ABC):
     def __init__(self, nome: str, quantidade: int):
@@ -50,7 +49,6 @@ class PocaoDeCura(Item):
             # Informa ao treinador que o item foi aplicado, para confirmar o uso e remover a unidade se acabou.
             return True
 
-
 class Reviver(Item):
     def __init__(self, quantidade: int = 1, porcentagem: float = 0.5):
         super().__init__("Reviver", quantidade)
@@ -69,7 +67,6 @@ class Reviver(Item):
             print(f"{alvo.nome} foi revivido com {alvo.hp}/{alvo.hp_maximo} de HP!")
             # Informa ao treinador que o item foi aplicado, para confirmar o uso e remover a unidade que acabou.
             return True
-
 
 class Elixir(Item):
     def __init__(self, quantidade: int = 1, pp_restaurado: int = 10):
