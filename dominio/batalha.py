@@ -103,6 +103,7 @@ class Batalha:
                 )
             )
         )
+        print()
 
         # No inicio do loop verifica se a partida foi finalizada.
         while not self.__finalizada:
@@ -128,6 +129,8 @@ class Batalha:
 
             else:
                 self.turno_adversario()  # Faz o adversário escolher automaticamente uma habilidade ou trocar de Pokémon.
+
+            print()
 
             # Verifica se houve um vencedor depois do turno do adversário.
             if not self.__finalizada:
@@ -207,11 +210,11 @@ class Batalha:
 
         # Vai mostrar na tela a tabela de status.
         console.print(tabela)
-        
         print()
         console.print(
             Rule("[bold green]X[/bold green]", align="center", style="bold"), width=55
         )
+        print()
 
         with console.status(
             "[cyan]Status atualizados![/cyan]", spinner="dots"
@@ -278,6 +281,7 @@ class Batalha:
             escolha = Prompt.ask(
                 "\n[bold]Escolha uma ação[/bold]", choices=["1", "2", "3", "4"]
             )
+            print()
 
             if escolha == "1":
 
@@ -296,6 +300,7 @@ class Batalha:
                         "[cyan]Troca de Pokémon concluída...[/cyan]", spinner="dots"
                     ):
                         sleep(1)
+                    print()
                     return
 
             elif escolha == "3":
@@ -305,6 +310,7 @@ class Batalha:
                         "[cyan]Uso do item concluído...[/cyan]", spinner="dots"
                     ):
                         sleep(1)
+                    print()
                     return
 
             elif escolha == "4":
@@ -326,6 +332,7 @@ class Batalha:
                     "[cyan]Finalizando a batalha...[/cyan]", spinner="dots"
                 ):
                     sleep(1)
+                print()
                 return
 
             else:
@@ -372,6 +379,7 @@ class Batalha:
         tabela.add_row("0", "[bold]Voltar[/bold]", "")
 
         console.print(tabela)
+        print()
 
         # O Prompt só aceita valores da lista, então não precisa validar na mão.
         opcoes = []
@@ -383,6 +391,7 @@ class Batalha:
             return False
 
         habilidade = pokemon.habilidades[int(entrada) - 1]
+        print()
 
         # Verifica se há PP suficiente para executar a habilidade.
         if habilidade.pp_atual < habilidade.pp_custo:
@@ -455,6 +464,7 @@ class Batalha:
                 padding=(0, 3),
             )
         )
+        print()
 
         # Habilidades de cura devem beneficiar o próprio Pokémon.
         if habilidade.categoria == "cura":
@@ -474,6 +484,7 @@ class Batalha:
                     padding=(1, 4),
                 )
             )
+            print()
 
             self.verificar_vencedor()
 
@@ -530,6 +541,7 @@ class Batalha:
         tabela.add_row("0", "[dim]Voltar[/dim]", "")
 
         console.print(tabela)
+        print()
 
         opcoes = []
         for n in range(len(treinador.pokemons) + 1):
@@ -591,6 +603,7 @@ class Batalha:
                 padding=(0, 3),
             )
         )
+        print()
 
         return True
 
@@ -614,6 +627,7 @@ class Batalha:
                 expand=False,
             )
         )
+        print()
 
         with console.status(
             "[cyan]Preparando o próximo Pokémon...[/cyan]", spinner="dots"
@@ -633,6 +647,7 @@ class Batalha:
                 )
 
             print(tabela)
+            print()
             opcoes = []
             for opcao in range(1, len(disponiveis) + 1):
                 opcoes.append(str(opcao))
@@ -672,6 +687,7 @@ class Batalha:
                 expand=False,
             )
         )
+        print()
 
     # Lista os itens disponíveis no inventário e permite escolher um item e, quando necessário, um alvo.
     def selecionar_item(self, treinador):
@@ -700,11 +716,12 @@ class Batalha:
             show_lines=True,
         )
         tabela.add_column("Opção", justify="center", style="bold")
-        tabela.add_column("Item", style="green")
-        tabela.add_column("Quantidade", justify="right")
+        tabela.add_column("Item", style="green", justify="center")
+        tabela.add_column("Quantidade", justify="center")
         for i, item in enumerate(inventario, start=1):
-            tabela.add_row(str(i), type(item).__name__, str(item.quantidade))
+            tabela.add_row(str(i), item.nome, str(item.quantidade))
         print(tabela)
+        print()
 
         opcoes = []
         for opcao in range(1, len(inventario) + 1):
@@ -742,6 +759,7 @@ class Batalha:
             for i, pokemon in enumerate(nocauteados, start=1):
                 tabela_alvos.add_row(str(i), pokemon.nome)
             print(tabela_alvos)
+            print()
             opcoes_alvo = []
             for opcao in range(1, len(nocauteados) + 1):
                 opcoes_alvo.append(str(opcao))
@@ -770,6 +788,7 @@ class Batalha:
                     str(i), h.nome, f"{h.pp_atual}/{h.pp_maximo}"
                 )
             print(tabela_habilidades)
+            print()
             opcoes_habilidade = []
             for opcao in range(1, len(pokemon.habilidades) + 1):
                 opcoes_habilidade.append(str(opcao))
@@ -817,7 +836,7 @@ class Batalha:
                 texto_destino = ""
             print(
                 Panel(
-                    f"[bold green]{type(item).__name__}[/bold green] usado{texto_destino}.",
+                    f"[bold green]{item.nome}[/bold green] usado{texto_destino}.",
                     title="[bold green]ITEM USADO[/bold green]",
                     border_style="green",
                     expand=False,
@@ -826,12 +845,13 @@ class Batalha:
         else:
             print(
                 Panel(
-                    f"Não foi possível usar [bold]{type(item).__name__}[/bold].",
+                    f"Não foi possível usar [bold]{item.nome}[/bold].",
                     title="[bold red]USO FALHOU[/bold red]",
                     border_style="red",
                     expand=False,
                 )
             )
+        print()
         return sucesso
 
     # Faz o adversário escolher automaticamente uma habilidade ou trocar de Pokémon.
@@ -848,6 +868,7 @@ class Batalha:
                 expand=False,
             )
         )
+        print()
         with console.status("[cyan]Adversário pensando...", spinner="dots"):
             sleep(2.5)
 
@@ -868,6 +889,7 @@ class Batalha:
                     expand=False,
                 )
             )
+            print()
 
             self.executar_ataque(habilidade)
 
@@ -899,6 +921,7 @@ class Batalha:
                         expand=False,
                     )
                 )
+                print()
 
                 self.trocar_pokemon(novo)
 
@@ -933,3 +956,4 @@ class Batalha:
                 padding=(1, 3),
             )
         )
+        print()
