@@ -6,7 +6,6 @@ class Treinador:
         self,
         nome: str,
         pokemons: list[Pokemon],
-        pokemon_atual: Pokemon,
     ):
         # Verifica e avisa se o nome está vazio.
         if nome is None or nome.strip() == "":
@@ -14,9 +13,6 @@ class Treinador:
         # Verifica e avisa que a equipe não pode ser menor que 1 e nem maior que 6.
         if len(pokemons) < 1 or len(pokemons) > 6:
             raise ValueError("A equipe deve ter entre 1 e 6 Pokémons.")
-        # Verifica e avisa se o pokémon atual não está na equipe.
-        if pokemon_atual not in pokemons:
-            raise ValueError("O Pokémon atual deve pertencer à equipe.")
 
         self.__nome = nome
         self.__inventario = [
@@ -25,7 +21,7 @@ class Treinador:
             Elixir(quantidade=2)
         ]
         self.__pokemons = pokemons
-        self.__pokemon_atual = pokemon_atual
+        self.__pokemon_atual = self.__pokemons[0]
 
     @property
     def nome(self):

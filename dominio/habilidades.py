@@ -155,7 +155,7 @@ explosao_de_fogo = Habilidade("Explosão de Fogo", "fogo", "ataque especial", 11
 # ===== HABILIDADES DO TIPO ÁGUA =====
 jato_de_agua = Habilidade("Jato d'Água", "agua", "ataque especial", 40, 100, 25)
 pistola_de_agua = Habilidade("Pistola d'Água", "agua", "ataque especial", 40, 100, 25)
-hidro_bomba = Habilidade("Hidro Bomba", "agua", "ataque especial", 110, 80, 5)
+hidro_bomba = Habilidade("Hidro Bomba", "agua", "ataque especial", 110, 80, 15)
 cauda_dagua = Habilidade("Cauda d'Água", "agua", "ataque", 90, 90, 10)
 
 # ===== HABILIDADES DO TIPO SOMBRIO =====

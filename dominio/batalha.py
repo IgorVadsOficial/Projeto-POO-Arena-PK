@@ -20,7 +20,6 @@ class Batalha:
         self,
         turnos: int,
         participantes: list[Treinador],
-        pokemons_ativos: list[Pokemon],
         atacante_atual: Treinador,
         finalizada: bool,
     ):
@@ -29,30 +28,13 @@ class Batalha:
         if len(participantes) != 2:
             raise ValueError("Deve ter exatamente dois treinadores.")
 
-        # Verifica e avisa se tem a quantidade certa de pokemons ativos.
-        if len(pokemons_ativos) != 2:
-            raise ValueError("Deve haver um Pokémon ativo para cada treinador.")
-
         # Verifica e avisa se o treinador está na batalha atual.
         if atacante_atual not in participantes:
             raise ValueError("O treinador atual deve participar da batalha.")
 
-        # Verifica se cada Pokémon ativo pertence à equipe do treinador correspondente.
-        for i, treinador in enumerate(participantes):
-            pokemon = pokemons_ativos[i]
-
-            if pokemon not in treinador.pokemons:
-                raise ValueError("O Pokémon ativo não pertence à equipe.")
-
-            # Verifica se o Pokémon ativo está nocauteado.
-            if pokemon.nocauteado or pokemon.hp <= 0:
-                raise ValueError("O Pokémon ativo está nocauteado.")
-
-            treinador.selecionar_pokemon(pokemon)
-
         self.__turnos = turnos
         self.__participantes = participantes
-        self.__pokemons_ativos = pokemons_ativos
+        self.__pokemons_ativos = [participantes[0].pokemon_atual, participantes[1].pokemon_atual]
         self.__turno_atual = atacante_atual
         self.__finalizada = finalizada
         self.__vencedor = None

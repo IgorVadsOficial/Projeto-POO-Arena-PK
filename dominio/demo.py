@@ -217,25 +217,21 @@ starmie = Pokemon(
 ash = Treinador(
     nome="Ash",
     pokemons=[pikachu, squirtle, charmander],
-    pokemon_atual=pikachu,
 )
 
 brock = Treinador(
     nome="Brock",
     pokemons=[geodude, bulbassauro, pidgey],
-    pokemon_atual=geodude,
 )
 
 misty = Treinador(
     nome="Misty",
     pokemons=[psyduck, staryu, starmie],
-    pokemon_atual=psyduck,
 )
 
 batalha = Batalha(
     turnos=1,
     participantes=[ash, brock],
-    pokemons_ativos=[pikachu, geodude],
     atacante_atual=ash,
     finalizada=False,
 )
@@ -243,7 +239,6 @@ batalha = Batalha(
 batalha_misty = Batalha(
     turnos=1,
     participantes=[ash, misty],
-    pokemons_ativos=[pikachu, psyduck],
     atacante_atual=ash,
     finalizada=False,
 )
