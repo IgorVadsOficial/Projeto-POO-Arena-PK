@@ -181,10 +181,16 @@ class Batalha:
                 else:
                     if p.hp == p.hp_maximo:
                         cor = "green"
+                        if p == treinador.pokemon_atual: 
+                            cor_atual = "green"
                     elif p.hp < p.hp_maximo and p.hp > (p.hp_maximo / 2):
                         cor = "yellow"
+                        if p == treinador.pokemon_atual: 
+                            cor_atual = "yellow"
                     elif p.hp < (p.hp_maximo / 2):
                         cor = "red"
+                        if p == treinador.pokemon_atual: 
+                            cor_atual = "red"
                     estado = (
                         f"[bold {cor}]{p.hp}[/bold {cor}]/{p.hp_maximo} [red]HP[/red]"
                     )
@@ -195,7 +201,7 @@ class Batalha:
             tabela.add_row(
                 f"[bold green]{treinador.nome}[/bold green]",
                 f"[bold yellow]{pokemon.nome}[/bold yellow]",
-                f"[bold {cor}]{pokemon.hp}[/bold {cor}]/{pokemon.hp_maximo}",
+                f"[bold {cor_atual}]{pokemon.hp}[/bold {cor_atual}]/{pokemon.hp_maximo}",
                 "\n".join(equipe), # Adiciona no final da linha, o status atual de todos os pokémons das equipes.
             )
 
