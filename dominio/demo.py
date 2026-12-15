@@ -216,24 +216,18 @@ starmie = Pokemon(
 
 ash = Treinador(
     nome="Ash",
-    inventario=[
-        PocaoDeCura(quantidade=2),
-        Reviver(quantidade=1),
-    ],
     pokemons=[pikachu, squirtle, charmander],
     pokemon_atual=pikachu,
 )
 
 brock = Treinador(
     nome="Brock",
-    inventario=[],
     pokemons=[geodude, bulbassauro, pidgey],
     pokemon_atual=geodude,
 )
 
 misty = Treinador(
     nome="Misty",
-    inventario=[],
     pokemons=[psyduck, staryu, starmie],
     pokemon_atual=psyduck,
 )

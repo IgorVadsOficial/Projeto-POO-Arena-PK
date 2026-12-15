@@ -5,7 +5,6 @@ class Treinador:
     def __init__(
         self,
         nome: str,
-        inventario: list[Item],
         pokemons: list[Pokemon],
         pokemon_atual: Pokemon,
     ):
@@ -20,7 +19,11 @@ class Treinador:
             raise ValueError("O Pokémon atual deve pertencer à equipe.")
 
         self.__nome = nome
-        self.__inventario = inventario
+        self.__inventario = [
+            PocaoDeCura(quantidade=2),
+            Reviver(quantidade=1),
+            Elixir(quantidade=2)
+        ]
         self.__pokemons = pokemons
         self.__pokemon_atual = pokemon_atual
 

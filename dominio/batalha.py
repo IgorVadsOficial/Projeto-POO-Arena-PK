@@ -692,6 +692,7 @@ class Batalha:
             )
             return False
 
+        print()
         tabela = Table(
             title="Inventário",
             show_header=True,
