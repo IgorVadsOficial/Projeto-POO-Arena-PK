@@ -8,6 +8,10 @@ class Item(ABC):
         self.__quantidade = quantidade
 
     @property
+    def nome(self) -> str:
+        return self.__nome
+
+    @property
     def quantidade(self) -> int:
         return self.__quantidade
 
