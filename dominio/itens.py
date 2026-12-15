@@ -8,11 +8,11 @@ class Item(ABC):
         self.__quantidade = quantidade
 
     @property
-    def nome(self) -> str:
+    def nome(self):
         return self.__nome
 
     @property
-    def quantidade(self) -> int:
+    def quantidade(self):
         return self.__quantidade
 
     # O max(0, valor) impede que a quantidade de itens fique abaixo de 0.
