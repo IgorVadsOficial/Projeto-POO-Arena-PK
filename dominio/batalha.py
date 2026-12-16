@@ -67,7 +67,15 @@ class Batalha:
     @property
     def vencedor(self):
         return self.__vencedor
-
+    
+    @property 
+    def jogador(self):
+        return self.__jogador
+    
+    @property 
+    def adversario(self):
+        return self.__adversario
+    
     # Executa o fluxo principal da batalha, alternando os turnos até definir um vencedor.
     def iniciar_batalha(self):
 
@@ -134,13 +142,14 @@ class Batalha:
     def mostrar_status(self):
 
         # Adição de console status para adição de um sleep para melhor fluxo do jogo.
+        print()
         with console.status(
             "[cyan]Atualizando status dos participantes...[/cyan]", spinner="dots"
         ):
             sleep(2)
 
         # Linha que demonstra o inicio dos status
-        print("\n")
+        print()
         console.print(
             Rule("[bold green]STATUS[/bold green]", align="center", style="bold"),
             width=55,
@@ -183,8 +192,13 @@ class Batalha:
             # No fim do for vai adicionar o status de todos os pokémons ativos e vai adicionar na lista equipe.
                 equipe.append(f"{p.nome}: {estado}")
 
+            if treinador.nome == self.jogador.nome:
+                cor_treinador = "green"
+            else:
+                cor_treinador = "red"
+                
             tabela.add_row(
-                f"[bold green]{treinador.nome}[/bold green]",
+                f"[bold {cor_treinador}]{treinador.nome}[/bold {cor_treinador}]",
                 f"[bold yellow]{pokemon.nome}[/bold yellow]",
                 f"[bold {cor_atual}]{pokemon.hp}[/bold {cor_atual}]/{pokemon.hp_maximo}",
                 "\n".join(equipe), # Adiciona no final da linha, o status atual de todos os pokémons das equipes.
@@ -446,7 +460,6 @@ class Batalha:
                 padding=(0, 3),
             )
         )
-        print()
 
         # Habilidades de cura devem beneficiar o próprio Pokémon.
         if habilidade.categoria == "cura":
@@ -601,9 +614,14 @@ class Batalha:
             self.verificar_vencedor()
             return
 
+        if treinador.nome == self.jogador.nome:
+            cor = "green"
+        else:
+            cor = "red"
+            
         print(
             Panel(
-                f"[bold]{treinador.nome}[/bold] precisa escolher outro Pokémon.",
+                f"[bold {cor}]{treinador.nome}[/bold {cor}] precisa escolher outro Pokémon.",
                 title="[bold yellow]POKÉMON NOCAUTEADO[/bold yellow]",
                 border_style="yellow",
                 expand=False,
