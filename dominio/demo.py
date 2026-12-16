@@ -269,6 +269,7 @@ while True:
         )
     )
 
+    print()
     escolha = Prompt.ask("[bold]Escolha uma opção[/bold]", choices=["1", "2", "3"])
 
     if escolha == "1":
