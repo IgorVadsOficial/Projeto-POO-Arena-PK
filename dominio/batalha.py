@@ -929,11 +929,11 @@ class Batalha:
     # Exibe o encerramento da batalha, o vencedor e o total de turnos realizados.
     def finalizar_batalha(self):
 
-        vencedor = (
-            f"[bold green]{self.__vencedor.nome}[/bold green]"
-            if self.__vencedor is not None
-            else "[bold yellow]Sem vencedor[/bold yellow]"
-        )
+        if self.__vencedor is not None:
+            vencedor = f"[bold green]{self.__vencedor.nome}[/bold green]"
+        else:
+            vencedor = "[bold yellow]Sem vencedor[/bold yellow]"
+            
         resumo = Table(show_header=False, box=None, padding=(0, 1))
         resumo.add_column(style="bold cyan")
         resumo.add_column()
