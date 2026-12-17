@@ -21,7 +21,6 @@ class Batalha:
         turnos: int,
         participantes: list[Treinador],
         atacante_atual: Treinador,
-        finalizada: bool,
     ):
 
         # Verifica e avisa se tem a quantidade certa de treinadores.
@@ -36,7 +35,7 @@ class Batalha:
         self.__participantes = participantes
         self.__pokemons_ativos = [participantes[0].pokemon_atual, participantes[1].pokemon_atual]
         self.__turno_atual = atacante_atual
-        self.__finalizada = finalizada
+        self.__finalizada = False
         self.__vencedor = None
 
         # Primeiro treinador: jogador.

@@ -233,14 +233,12 @@ batalha = Batalha(
     turnos=1,
     participantes=[ash, brock],
     atacante_atual=ash,
-    finalizada=False,
 )
 
 batalha_misty = Batalha(
     turnos=1,
     participantes=[ash, misty],
     atacante_atual=ash,
-    finalizada=False,
 )
 
 
