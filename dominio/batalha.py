@@ -34,7 +34,7 @@ class Batalha:
         self.__turnos = turnos
         self.__participantes = participantes
         self.__pokemons_ativos = [participantes[0].pokemon_atual, participantes[1].pokemon_atual]
-        self.__turno_atual = atacante_atual
+        self.__atacante_atual = atacante_atual
         self.__finalizada = False
         self.__vencedor = None
 
@@ -57,7 +57,7 @@ class Batalha:
 
     @property
     def atacante_atual(self):
-        return self.__turno_atual
+        return self.__atacante_atual
 
     @property
     def finalizada(self):
@@ -113,7 +113,7 @@ class Batalha:
             if self.__finalizada:
                 break
 
-            if self.__turno_atual == self.__jogador:
+            if self.__atacante_atual == self.__jogador:
                 self.turno_jogador()  # Exibe o menu de ações do jogador e repete até ele atacar, trocar, usar item ou desistir.
 
             else:
@@ -128,10 +128,10 @@ class Batalha:
             # Alterna o treinador que realizará a próxima ação.
             if not self.__finalizada:
 
-                if self.__turno_atual == self.__jogador:
-                    self.__turno_atual = self.__adversario
+                if self.__atacante_atual == self.__jogador:
+                    self.__atacante_atual = self.__adversario
                 else:
-                    self.__turno_atual = self.__jogador
+                    self.__atacante_atual = self.__jogador
                     self.__turnos += 1
 
         # Exibe o encerramento da batalha, o vencedor e o total de turnos realizados.
@@ -355,7 +355,6 @@ class Batalha:
 
         for i, habilidade in enumerate(pokemon.habilidades):
 
-            # Sem PP suficiente: linha apagada e PP em vermelho.
             if habilidade.pp_atual < habilidade.pp_custo:
                 nome = f"[bold]{habilidade.nome}[/bold]"
                 cor = "red"
@@ -399,7 +398,7 @@ class Batalha:
     # Executa uma habilidade escolhida, aplicando-a ao alvo correto e gastando o PP necessário.
     def executar_ataque(self, habilidade):
 
-        if self.__turno_atual == self.__jogador:
+        if self.__atacante_atual == self.__jogador:
             atacante = self.__jogador.pokemon_atual
             defensor = self.__adversario.pokemon_atual
             cor = "green"
@@ -552,7 +551,7 @@ class Batalha:
     # Valida e efetiva a troca do Pokémon ativo pelo Pokémon escolhido da equipe.
     def trocar_pokemon(self, novo: Pokemon):
 
-        treinador = self.__turno_atual
+        treinador = self.__atacante_atual
 
         indice = 0
         for i in range(len(self.__participantes)):
@@ -788,17 +787,11 @@ class Batalha:
                 )
             print(tabela_habilidades)
             print()
+
             opcoes_habilidade = []
             for opcao in range(1, len(pokemon.habilidades) + 1):
                 opcoes_habilidade.append(str(opcao))
-            escolha_habilidade = (
-                int(
-                    Prompt.ask(
-                        "[bold]Escolha a habilidade[/bold]", choices=opcoes_habilidade
-                    )
-                )
-                - 1
-            )
+            escolha_habilidade = (int(Prompt.ask("[bold]Escolha a habilidade[/bold]", choices=opcoes_habilidade))-1)
 
             habilidade = pokemon.habilidades[escolha_habilidade]
 
@@ -809,7 +802,7 @@ class Batalha:
         self, item: Item, habilidade: Habilidade = None, alvo: Pokemon = None
     ):
 
-        treinador = self.__turno_atual
+        treinador = self.__atacante_atual
 
         if item not in treinador.inventario:
             print(
